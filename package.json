@@ -1,0 +1,22 @@
+{
+  "name": "lpg",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "migrate": "node scripts/migrate.js",
+    "telegram:set-webhook": "node scripts/set-telegram-webhook.js",
+    "telegram:delete-webhook": "node scripts/delete-telegram-webhook.js",
+    "orders:expire": "node scripts/expire-overdue-orders.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "fastify": "^5.8.5",
+    "mysql2": "^3.22.3"
+  }
+}
