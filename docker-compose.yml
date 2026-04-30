@@ -1,0 +1,41 @@
+services:
+  app:
+    build: .
+    container_name: lpg-bot-app
+    env_file:
+      - .env
+    environment:
+      APP_PORT: 3000
+      DB_DRIVER: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_NAME: lpg
+      TZ: Asia/Jakarta
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "npm run migrate && npm start"
+
+  db:
+    image: mysql:8.4
+    container_name: lpg-bot-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: lpg
+      TZ: Asia/Jakarta
+    ports:
+      - "3306:3306"
+    volumes:
+      - lpg_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  lpg_mysql_data:
